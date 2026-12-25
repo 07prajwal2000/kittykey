@@ -2,20 +2,20 @@
 
 A tiny desktop pet for Windows that sits on top of your windows and types when you do.
 
-![The bunny sitting in the corner of a terminal window](art/desktop.png)
+**[Download the latest installer](https://github.com/07prajwal2000/kittykey/releases/latest/download/KittyKey-Setup.exe)** (Windows 10 or 11, 64-bit)
 
-<p align="center"><img src="art/gif/typing.gif" width="372" alt="The kitty typing along, with the typed text scrolling in a bubble above it, then napping"></p>
+<p align="center"><img src="art/gif/typing.gif" width="300" alt="The kitty typing along, with the typed text scrolling in a bubble above it, then napping"></p>
 
 One exe of about 700 KB, written in Rust on plain Win32. No runtime, no admin rights, no network code.
-
-**[Download the latest installer](https://github.com/07prajwal2000/kittykey/releases/latest/download/KittyKey-Setup.exe)** (Windows 10 or 11, 64-bit)
 
 ## Characters
 
 <table>
-<tr><td align="center"><img src="art/gif/kitty.gif" width="170" alt="Kitty typing and playing its idle animations"><br>Kitty</td><td align="center"><img src="art/gif/puppy.gif" width="170" alt="Puppy typing and playing its idle animations"><br>Puppy</td><td align="center"><img src="art/gif/bunny.gif" width="170" alt="Bunny typing and playing its idle animations"><br>Bunny</td><td align="center"><img src="art/gif/panda.gif" width="170" alt="Panda typing and playing its idle animations"><br>Panda</td></tr>
-<tr><td align="center"><img src="art/gif/frog.gif" width="170" alt="Frog typing and playing its idle animations"><br>Frog</td><td align="center"><img src="art/gif/cyclops.gif" width="170" alt="Cyclops alien typing and playing its idle animations"><br>Cyclops alien</td><td align="center"><img src="art/gif/tentacle.gif" width="170" alt="Tentacle alien typing and playing its idle animations"><br>Tentacle alien</td><td align="center"><img src="art/gif/clawd.gif" width="170" alt="Clawd typing and playing its idle animations"><br>Clawd</td></tr>
+<tr><td align="center"><img src="art/gif/kitty.gif" width="140" alt="Kitty typing and playing its idle animations"><br>Kitty</td><td align="center"><img src="art/gif/puppy.gif" width="140" alt="Puppy typing and playing its idle animations"><br>Puppy</td><td align="center"><img src="art/gif/bunny.gif" width="140" alt="Bunny typing and playing its idle animations"><br>Bunny</td><td align="center"><img src="art/gif/panda.gif" width="140" alt="Panda typing and playing its idle animations"><br>Panda</td></tr>
+<tr><td align="center"><img src="art/gif/frog.gif" width="140" alt="Frog typing and playing its idle animations"><br>Frog</td><td align="center"><img src="art/gif/cyclops.gif" width="140" alt="Cyclops alien typing and playing its idle animations"><br>Cyclops alien</td><td align="center"><img src="art/gif/tentacle.gif" width="140" alt="Tentacle alien typing and playing its idle animations"><br>Tentacle alien</td><td align="center"><img src="art/gif/clawd.gif" width="140" alt="Clawd typing and playing its idle animations"><br>Clawd</td></tr>
 </table>
+
+<p align="center"><img src="art/desktop.png" width="640" alt="The bunny sitting in the corner of a terminal window"></p>
 
 ## Features
 
