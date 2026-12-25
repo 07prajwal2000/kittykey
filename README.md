@@ -46,6 +46,12 @@ KittyKey has to see key presses to move the paws. They are never written to disk
 - The bubble does not support input methods such as Japanese or Chinese, and shows accents typed with dead keys as plain letters or not at all.
 - The exe is unsigned, so SmartScreen or antivirus software may warn about it or quarantine it. Microsoft Defender flagged one test build that was set to start with Windows (`Behavior:Win32/Persistence.A!ml`, a machine-learning detection).
 
+## Mac and Linux
+
+KittyKey is Windows-only for now. If you would like it on Mac or Linux, [open an issue](https://github.com/07prajwal2000/kittykey/issues) so I can see the demand, or send a pull request if you want to build it.
+
+The art, font and animation logic (`src/logic.rs`) can be reused. The window, key input, tray, menu and settings are plain Win32 and need a version for each system. On Linux, Wayland limits reading keys globally and staying on top, so X11 is the easier start.
+
 ## Building from source
 
 You need:
