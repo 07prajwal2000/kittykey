@@ -5,7 +5,9 @@
 #ifndef ExeDir
   #define ExeDir "target\release"
 #endif
-#define Version "0.1.0"
+#ifndef Version
+  #define Version "0.1.0"
+#endif
 #define Guid "8F3A6C1E-52B7-4D0A-9E64-1C7B2A95D3F8"
 #define RunKey "Software\Microsoft\Windows\CurrentVersion\Run"
 
