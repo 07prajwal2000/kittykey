@@ -1,0 +1,6 @@
+target/
+dist/
+briefs/
+__pycache__/
+# machine-specific: WINDRES path
+.cargo/
