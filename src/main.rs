@@ -179,7 +179,6 @@ unsafe fn create(app: &App) -> bool {
     unsafe {
         let s = logic::Settings::load(reg::get_u32);
         app.character.set(s.character);
-        app.visible.set(s.visible);
         app.hotkey.set(s.hotkey);
         app.hotkey_enabled.set(s.hotkey_enabled);
         app.show_text.set(s.show_text);
@@ -256,7 +255,8 @@ unsafe fn create(app: &App) -> bool {
         if app.hotkey_enabled.get() && !register_hotkey(app, app.hotkey.get()) {
             balloon(app, "The show/hide shortcut is used by another program. Pick another in Shortcut settings.");
         }
-        set_visible(app, app.visible.get());
+        // always shown on launch, even if it was hidden last time
+        set_visible(app, true);
         true
     }
 }
@@ -491,13 +491,6 @@ unsafe fn set_visible(app: &App, visible: bool) {
     }
 }
 
-unsafe fn toggle(app: &App, visible: bool) {
-    unsafe {
-        set_visible(app, visible);
-        reg::set_u32("visible", visible.into());
-    }
-}
-
 unsafe fn register_hotkey(app: &App, hotkey: u16) -> bool {
     let [vk, f] = hotkey.to_le_bytes();
     let f = u32::from(f);
@@ -619,7 +612,7 @@ unsafe fn menu(app: &App, x: i32, y: i32) {
 unsafe fn command(app: &App, cmd: usize) {
     unsafe {
         match cmd {
-            CMD_TOGGLE => toggle(app, !app.visible.get()),
+            CMD_TOGGLE => set_visible(app, !app.visible.get()),
             CMD_SHORTCUT => shortcut_dialog(app),
             CMD_TEXT => {
                 app.show_text.set(!app.show_text.get());
@@ -786,8 +779,8 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam: 
             WM_INPUT => key_input(app, lparam as HRAWINPUT), // falls through for system cleanup
             WM_TIMER if wparam == TIMER_PAWS => update_paws(app),
             WM_TIMER if wparam == TIMER_IDLE => idle_tick(app),
-            WM_HOTKEY => toggle(app, !app.visible.get()),
-            WM_SHOWME => toggle(app, true),
+            WM_HOTKEY => set_visible(app, !app.visible.get()),
+            WM_SHOWME => set_visible(app, true),
             WM_TRAY => {
                 let event = lparam as u32 & 0xFFFF;
                 if event == WM_CONTEXTMENU || event == NIN_SELECT || event == NIN_KEYSELECT_ {

@@ -475,7 +475,6 @@ pub fn valid_hotkey(h: u32) -> bool {
 pub struct Settings {
     pub pos: Option<(i32, i32)>,
     pub character: u32,
-    pub visible: bool,
     pub hotkey: u16,
     pub hotkey_enabled: bool,
     pub show_text: bool,
@@ -491,7 +490,6 @@ impl Settings {
         Settings {
             pos: coord("x").zip(coord("y")),
             character: get("character").filter(|&c| c < CHARACTERS).unwrap_or(0),
-            visible: flag("visible"),
             hotkey: get("hotkey").filter(|&h| valid_hotkey(h)).map_or(DEFAULT_HOTKEY, |h| h as u16),
             hotkey_enabled: flag("hotkeyEnabled"),
             show_text: flag("showText"),
@@ -730,7 +728,6 @@ mod tests {
             Settings {
                 pos: None,
                 character: 0,
-                visible: true,
                 hotkey: DEFAULT_HOTKEY,
                 hotkey_enabled: true,
                 show_text: true,
@@ -742,7 +739,7 @@ mod tests {
             "x" => Some(-200i32 as u32),
             "y" => Some(30),
             "character" => Some(6),
-            "visible" | "hotkeyEnabled" | "showText" => Some(0),
+            "hotkeyEnabled" | "showText" => Some(0),
             "hotkey" => Some(0x0270),
             "size" => Some(2),
             _ => None,
@@ -752,7 +749,6 @@ mod tests {
             Settings {
                 pos: Some((-200, 30)),
                 character: 6,
-                visible: false,
                 hotkey: 0x0270,
                 hotkey_enabled: false,
                 show_text: false,
