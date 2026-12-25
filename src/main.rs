@@ -30,7 +30,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::*;
 const CLASS: &str = "KittyKeyWindow";
 const MUTEX: &str = "KittyKeyMutex";
 const NAMES: [&str; logic::CHARACTERS as usize] =
-    ["Kitty", "Puppy", "Bunny", "Panda", "Frog", "Cyclops alien", "Tentacle alien"];
+    ["Kitty", "Puppy", "Bunny", "Panda", "Frog", "Cyclops alien", "Tentacle alien", "Clawd"];
 
 const WM_TRAY: u32 = WM_APP;
 const WM_SHOWME: u32 = WM_APP + 1;

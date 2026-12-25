@@ -231,6 +231,8 @@ CHARS = {
     "tentacle": c(tentacle, "#b47ce8", "#955dcc", "#cfa4f4", ("#4fd0d6", "#2f9ba8", "#fff27a"), mark="#955dcc"),
 }
 CHARS["panda"]["paw"] = "#584663"
+# Clawd is Anthropic's mascot, drawn here as unofficial fan art. Drawn by clawd_frame().
+CHARS["clawd"] = c(None, "#d97757", "#bd5f42", "#eda188", ("#6b6480", "#4d475f", "#fff27a"))
 
 
 # ---------- keyboard and paws (shared pose logic) ----------
@@ -327,8 +329,45 @@ def tentacle_wave(ch):
     return f'<g clip-path="url(#tentacle6k)">{s}</g>' + line("M16 116Q16 90 38 80M31 122Q31 105 42 97", 5)
 
 
+def box(x, y, w, h, rx, fill, stroke=INK, sw=W):
+    return el("rect", fill, stroke, sw, x=x, y=y, width=w, height=h, rx=rx)
+
+
+def clawd_frame(n):
+    ch = CHARS["clawd"]
+    col = ch["fill"]
+    left, right = n in (1, 3), n in (2, 3)
+    move = n == 6
+
+    body = shaded(f"clawd{n}b", '<rect x="42" y="60" width="172" height="96" rx="7"/>', col, ch["shade"], "none",
+                  box(54, 70, 34, 8, 4, ch["light"], None))
+    eyes_ = ""
+    dx = -15 if n == 5 else 0
+    for x, s in ((90 + dx, 1), (166 + dx, -1)):
+        if n == 4:
+            eyes_ += box(x - 14, 102, 28, 8, 2, "#3a2342", None)
+        elif move:  # > <
+            eyes_ += line(f"M{x - 11 * s} 91L{x + 10 * s} 104L{x - 11 * s} 117", 9, "#3a2342")
+        else:
+            eyes_ += box(x - 9, 82, 18, 36, 2, "#3a2342", None)
+    face = "".join(box(x, 126, 20, 9, 3, BLUSH, None) for x in (60, 176))
+    # four little legs, standing behind the keyboard
+    behind, over = "".join(box(x, 140, 22, 60, 3, ch["shade"]) for x in (54, 88, 146, 180)), ""
+    for down, mirror in ((left, ""), (right, MIRROR)):
+        if down:  # a square arm reaching down onto the keys
+            over += (f"<g{mirror}>" + box(36, 140, 42, 79, 6, col)
+                     + line("M32 188L20 180M29 204H15", 5) + "</g>")
+        elif move:  # thrown up
+            behind += f"<g{mirror}>" + box(12, 34, 40, 76, 6, col) + "</g>"
+        else:
+            behind += f"<g{mirror}>" + box(12, 94, 46, 38, 6, col) + "</g>"
+    return behind + body + face + eyes_ + keyboard(ch["kb"], left, right) + over
+
+
 def frame(cid, n):
     """0-3 paws by bitmask, 4 blink, 5 glance, 6 signature move."""
+    if cid == "clawd":
+        return clawd_frame(n)
     ch = CHARS[cid]
     left, right = n in (1, 3), n in (2, 3)
     move = n == 6
@@ -508,10 +547,15 @@ def main():
             run("magick", "montage", *idle, "-tile", "3x", "-geometry", "180x180+6+6", "-background", bg, halves[i])
         run("magick", *halves, "+append", "-strip", ART / "preview-idle.png")
 
+        row = [OUT / "kitty_0.png"] + [OUT / f"clawd_{n}.png" for n in range(7)]
+        for i, bg in enumerate(("#f4f4f6", "#1e1f26")):
+            run("magick", "montage", *row, "-tile", "8x", "-geometry", "180x180+6+6", "-background", bg, halves[i])
+        run("magick", *halves, "-append", "-strip", ART / "preview-clawd.png")
+
     big = {p.name: p.stat().st_size for p in OUT.glob("*.png")}
     print(f"{len(big)} PNGs, {min(big.values())}-{max(big.values())} bytes")
     over = [n for n, s in big.items() if s >= 15 * 1024]
-    if len(big) != 49 or over:
+    if len(big) != 56 or over:
         sys.exit(f"check failed: count={len(big)} over 15 KB={over}")
 
 

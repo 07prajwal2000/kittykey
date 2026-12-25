@@ -24,7 +24,7 @@ macro_rules! frames {
 }
 
 static ART: [[&[u8]; FRAMES]; crate::logic::CHARACTERS as usize] =
-    frames!("kitty", "puppy", "bunny", "panda", "frog", "cyclops", "tentacle");
+    frames!("kitty", "puppy", "bunny", "panda", "frog", "cyclops", "tentacle", "clawd");
 
 pub unsafe fn startup() -> bool {
     unsafe {

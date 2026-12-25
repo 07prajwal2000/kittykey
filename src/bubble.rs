@@ -22,7 +22,7 @@ const FRAME_MS: u32 = 15;
 const FILL: u32 = 0xFFFF_FAF2;
 /// Border colour: the character's keyboard.
 const RIMS: [u32; logic::CHARACTERS as usize] =
-    [0x3F86C9, 0xD65560, 0xC9609A, 0x549F4C, 0xD99420, 0x7A60C4, 0x2F9BA8];
+    [0x3F86C9, 0xD65560, 0xC9609A, 0x549F4C, 0xD99420, 0x7A60C4, 0x2F9BA8, 0x4D475F];
 
 /// Bubble pixels per unit above, for a character `size` pixels wide.
 fn scale(size: i32) -> f32 {

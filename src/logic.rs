@@ -458,7 +458,7 @@ pub fn anchored((x, y): (i32, i32), old: i32, new: i32) -> (i32, i32) {
     (x + old / 2 - new / 2, y + old - new)
 }
 
-pub const CHARACTERS: u32 = 7;
+pub const CHARACTERS: u32 = 8;
 /// Hotkey in HKM_GETHOTKEY form: virtual key | HOTKEYF_* << 8. Ctrl+Alt+K.
 pub const DEFAULT_HOTKEY: u16 = 0x4B | (2 | 4) << 8;
 
@@ -738,7 +738,7 @@ mod tests {
         let s = Settings::load(|n| match n {
             "x" => Some(-200i32 as u32),
             "y" => Some(30),
-            "character" => Some(6),
+            "character" => Some(7),
             "hotkeyEnabled" | "showText" => Some(0),
             "hotkey" => Some(0x0270),
             "size" => Some(2),
@@ -748,7 +748,7 @@ mod tests {
             s,
             Settings {
                 pos: Some((-200, 30)),
-                character: 6,
+                character: 7,
                 hotkey: 0x0270,
                 hotkey_enabled: false,
                 show_text: false,
